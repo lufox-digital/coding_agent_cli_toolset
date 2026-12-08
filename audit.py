@@ -505,9 +505,8 @@ def cmd_audit(args: argparse.Namespace) -> int:
         try:
             from datetime import datetime
 
-            created_dt = datetime.fromisoformat(created_at)
-            now = datetime.now(created_dt.tzinfo)
-            age_seconds = (now - created_dt).total_seconds()
+            created_dt = datetime.fromisoformat(created_at).astimezone()
+            age_seconds = (datetime.now().astimezone() - created_dt).total_seconds()
             if age_seconds < 60:
                 age_str = "just now"
             elif age_seconds < 3600:

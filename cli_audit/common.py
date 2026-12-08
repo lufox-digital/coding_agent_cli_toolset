@@ -97,8 +97,8 @@ def get_system_uptime_days() -> int:
             # Parse boot time and calculate days
             from datetime import datetime
 
-            boot_time = datetime.fromisoformat(result.stdout.strip())
-            uptime = datetime.now() - boot_time
+            boot_time = datetime.fromisoformat(result.stdout.strip()).astimezone()
+            uptime = datetime.now().astimezone() - boot_time
             return uptime.days
     except FileNotFoundError, subprocess.TimeoutExpired, ValueError, Exception:
         pass

@@ -201,6 +201,9 @@ def is_cache_stale(cache: UpstreamCache, max_age_hours: int = DEFAULT_MAX_AGE_HO
     try:
         # Parse ISO timestamp
         updated_at = datetime.datetime.fromisoformat(cache.baseline_updated_at.replace("Z", "+00:00"))
+        if updated_at.tzinfo is None:
+            # The collector writes UTC; read a timestamp without offset as UTC too.
+            updated_at = updated_at.replace(tzinfo=datetime.timezone.utc)
         now = datetime.datetime.now(datetime.timezone.utc)
         age = now - updated_at
         return age.total_seconds() > (max_age_hours * 3600)
