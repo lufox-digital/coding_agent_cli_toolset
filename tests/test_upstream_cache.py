@@ -360,6 +360,12 @@ class TestIsCacheStale:
         # With 3 hour max, should not be stale
         assert is_cache_stale(cache, max_age_hours=3) is False
 
+    def test_is_cache_stale_recent_without_offset(self):
+        """A recent timestamp without UTC offset is read as UTC, not as stale."""
+        timestamp = datetime.now(timezone.utc).replace(microsecond=0, tzinfo=None).isoformat()
+        cache = UpstreamCache(baseline_updated_at=timestamp)
+        assert is_cache_stale(cache) is False
+
     def test_is_cache_stale_invalid_timestamp(self):
         """Test cache with invalid timestamp is considered stale."""
         cache = UpstreamCache(baseline_updated_at="not-a-timestamp")
