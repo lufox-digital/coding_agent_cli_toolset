@@ -7,7 +7,7 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
-## [2.0.0-alpha.7] - 2026-11-20
+## [2.0.0-alpha.7] - 2026-12-11
 
 ### Added
 - `ty` catalog entry (`catalog/ty.json`): Astral's Python type checker and language server, installed with `uv tool`, with bash completion from `ty generate-shell-completion bash`. `scripts/detect_project_type.sh` and the cli-tools skill now recommend it for Python projects.
@@ -26,6 +26,7 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 - Binary-probe fallback in `guide.sh` when the post-install snapshot refresh is stale.
 
 ### Fixed
+- The wheel now ships a working `cli-audit` command and the tool catalog. Its console script pointed at `cli_audit.__main__`, a module the wheel did not contain, and the `catalog/*.json` files stayed out of the wheel, so an installed `cli-audit` failed at start and catalog lookups fell back to built-in defaults. The catalog is packaged as `cli_audit/_catalog`; a source checkout still reads `catalog/`.
 - `scripts/lib/policy.sh`: `"allow_sudo": false` in the user config now refuses sudo when jq is installed. The jq lookup used `.allow_sudo // true`, and jq's `//` replaces `false` as well as `null`, so the setting read as `true`. The fallback without jq already refused it.
 - Python upgrades (`scripts/install_python.sh`): when uv cannot download the target patch (3.14.10), the installer now tries the next lower patches (3.14.9, …) down to the installed one, instead of re-running `uv python install 3.14`, which is satisfied by any installed 3.14.x and changed nothing. A minor-version target (`make install-python@3.15`) now runs `uv python install --upgrade`, so 3.15.0 moves to the newest patch. The `before`/`after`/`path` lines read uv's managed installs instead of `python3.14` on `PATH`, which an activated virtualenv shadows with its own interpreter (it reported 3.14.0 while 3.14.8 was installed).
 - Every Python install or upgrade rebuilt `~/.venvs/dev` with `--clear`, on the series that run targeted, so `make install-python@3.15` moved it to 3.15 and wiped what was installed in it. It is now created only when missing or when its interpreter no longer runs, on the newest uv-managed series; uv's series link carries later patch upgrades into it. A dev venv that an earlier run built on an exact patch directory (`cpython-3.14.8-…`) stays on that patch: check `home` in its `pyvenv.cfg`, and delete the venv to have the next run rebuild it.
