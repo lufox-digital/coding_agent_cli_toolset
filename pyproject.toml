@@ -4,9 +4,19 @@
 requires = ["setuptools>=82.0.1", "wheel"]
 build-backend = "setuptools.build_meta"
 
-[tool.setuptools.packages.find]
-include = ["cli_audit*"]
-exclude = ["tests*", "catalog*", "config*", "logs*", "scripts*", "docs*"]
+# The wheel carries the CLI dispatcher (audit.py, installed as the top-level
+# module `audit`) and the tool catalog. catalog/ stays at the repository root,
+# where scripts/ and the tests read it, and is mapped into the package as
+# cli_audit/_catalog; cli_audit.catalog.default_catalog_dir() finds either.
+[tool.setuptools]
+packages = ["cli_audit", "cli_audit._catalog"]
+py-modules = ["audit"]
+
+[tool.setuptools.package-dir]
+"cli_audit._catalog" = "catalog"
+
+[tool.setuptools.package-data]
+"cli_audit._catalog" = ["*.json"]
 
 [project]
 name = "cli_audit"

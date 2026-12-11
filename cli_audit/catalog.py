@@ -180,6 +180,18 @@ class ToolCatalogEntry:
         )
 
 
+def default_catalog_dir() -> Path:
+    """Return the tool catalog directory.
+
+    An installed wheel carries the catalog as ``cli_audit/_catalog``; a source
+    checkout (and an editable install) has it at the repository root.
+    """
+    packaged = Path(__file__).parent / "_catalog"
+    if packaged.is_dir():
+        return packaged
+    return Path(__file__).parent.parent / "catalog"
+
+
 class ToolCatalog:
     """Manages tool catalog entries from catalog/ directory."""
 
@@ -187,11 +199,10 @@ class ToolCatalog:
         """Initialize catalog manager.
 
         Args:
-            catalog_dir: Path to catalog directory (defaults to ./catalog)
+            catalog_dir: Path to catalog directory (defaults to default_catalog_dir())
         """
         if catalog_dir is None:
-            # Default to catalog/ next to this file's parent
-            self.catalog_dir = Path(__file__).parent.parent / "catalog"
+            self.catalog_dir = default_catalog_dir()
         else:
             self.catalog_dir = Path(catalog_dir)
 
@@ -299,7 +310,7 @@ def resolve_apt_package_name(tool_name: str) -> str:
     Returns:
         The apt package name from the catalog, or tool_name as fallback
     """
-    catalog_path = Path(__file__).parent.parent / "catalog" / f"{tool_name}.json"
+    catalog_path = default_catalog_dir() / f"{tool_name}.json"
     if not catalog_path.exists():
         return tool_name
     try:
