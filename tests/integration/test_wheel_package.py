@@ -20,6 +20,9 @@ from pathlib import Path
 import pytest
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
+# Build and install fetch from the network; the probes only start the CLI.
+NETWORK_TIMEOUT = 180
+PROBE_TIMEOUT = 30
 CATALOG_COUNT = len(list((PROJECT_ROOT / "catalog").glob("*.json")))
 
 pytest.importorskip("build", reason="the 'build' package is needed to build the wheel")
@@ -41,6 +44,7 @@ def installed_wheel(tmp_path_factory):
         check=True,
         capture_output=True,
         text=True,
+        timeout=NETWORK_TIMEOUT,
     )
     wheels = list(dist.glob("*.whl"))
     assert len(wheels) == 1, wheels
@@ -52,6 +56,7 @@ def installed_wheel(tmp_path_factory):
         check=True,
         capture_output=True,
         text=True,
+        timeout=NETWORK_TIMEOUT,
     )
     return env_dir
 
@@ -62,6 +67,7 @@ def test_console_script_runs_help(installed_wheel, tmp_path):
         cwd=tmp_path,
         capture_output=True,
         text=True,
+        timeout=PROBE_TIMEOUT,
     )
     assert result.returncode == 0, result.stderr
     assert "usage:" in result.stdout
@@ -78,6 +84,7 @@ def test_wheel_ships_the_catalog(installed_wheel, tmp_path):
         cwd=tmp_path,
         capture_output=True,
         text=True,
+        timeout=PROBE_TIMEOUT,
     )
     assert result.returncode == 0, result.stderr
     count, catalog_dir, apt_name = result.stdout.splitlines()
