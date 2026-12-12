@@ -7,6 +7,11 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [2.0.0-alpha.8] - 2026-12-12
+
+### Fixed
+- The command-not-found hook (`hooks/hooks.json`) starts `scripts/detect_missing_tool.py` through uv instead of `python3`: `env -u VIRTUAL_ENV -u CONDA_PREFIX uv run --offline --python ">=3.11" --directory "${CLAUDE_PLUGIN_ROOT}" … || true`. A plain `python3` start ran whatever interpreter the session found, including one from a `.venv` in the working directory. The script declares `requires-python = ">=3.11"` in a PEP 723 block; without uv or an installed Python 3.11 or later the hook stays silent.
+
 ## [2.0.0-alpha.7] - 2026-12-11
 
 ### Added
