@@ -1,6 +1,11 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 # SPDX-License-Identifier: MIT
 # SPDX-FileCopyrightText: Lufox Digital GmbH
+#
+# /// script
+# requires-python = ">=3.11"
+# dependencies = []
+# ///
 """Claude Code hook: point a failed command at the cli-tools catalog.
 
 Registered in hooks/hooks.json for PostToolUseFailure and PostToolUse on Bash.
