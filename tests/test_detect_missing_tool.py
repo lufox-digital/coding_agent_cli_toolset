@@ -126,7 +126,7 @@ class TestRegistration:
             assert entry["matcher"] == "Bash"
             (command,) = entry["hooks"]
             assert command["command"] == (
-                'env -u VIRTUAL_ENV -u CONDA_PREFIX uv run --offline --directory "${CLAUDE_PLUGIN_ROOT}" '
+                'env -u VIRTUAL_ENV -u CONDA_PREFIX uv run --offline --python ">=3.11" --directory "${CLAUDE_PLUGIN_ROOT}" '
                 '"${CLAUDE_PLUGIN_ROOT}/scripts/detect_missing_tool.py" || true'
             )
         assert SCRIPT.is_file()
