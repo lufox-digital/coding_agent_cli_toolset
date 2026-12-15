@@ -141,8 +141,13 @@ the project
 Runs the ESLint core, typescript-eslint and many plugin rules natively and
 does not depend on the project's TypeScript version (typescript-eslint 8.76.0
 declares the peer `typescript <6.1.0`). Type-aware rules come from the
-`oxlint-tsgolint` package. Keep `eslint` only where a needed plugin does
-not run under oxlint's `jsPlugins`, which oxlint marks as alpha.
+`oxlint-tsgolint` package. Keep `eslint` only where a needed rule or plugin
+does not run under oxlint (its `jsPlugins` are marked alpha).
+
+Migrate the configuration before removing eslint: oxlint does not read
+`eslint.config.js`, so a rule missing from `.oxlintrc.json` is no longer
+checked. `npx @oxlint/migrate` generates `.oxlintrc.json` from the ESLint
+flat config; review the result.
 
 ---
 
