@@ -351,6 +351,13 @@
       "tool_url": "https://github.com/opengrep/opengrep",
       "upstream_method": "gh"
     },
+    "oxlint": {
+      "latest_tag": "1.98.0",
+      "latest_url": "https://www.npmjs.com/package/oxlint",
+      "latest_version": "1.98.0",
+      "tool_url": "https://www.npmjs.com/package/oxlint",
+      "upstream_method": "npm"
+    },
     "parallel": {
       "latest_tag": "20251122",
       "latest_url": "",

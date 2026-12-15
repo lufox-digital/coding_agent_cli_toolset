@@ -528,6 +528,15 @@ CLI_AUDIT_JSON=1 uv run python audit.py | jq '.[] | select(.category == "securit
 - **Install:** `make install-ty` (`uv tool install ty`)
 - **Upgrade:** `make upgrade-ty` (`uv tool upgrade ty`)
 
+### oxlint
+- **Purpose:** JavaScript/TypeScript linter (Oxc project); default linter for Node projects
+- **Executable:** `oxlint`
+- **Upstream:** npm (oxlint)
+- **Use Case:** JavaScript/TypeScript code quality; use eslint only where a needed rule or plugin does not run under oxlint
+- **Migration:** oxlint does not read `eslint.config.js`, so a rule missing from `.oxlintrc.json` is no longer checked. Generate `.oxlintrc.json` from the ESLint flat config with `npx @oxlint/migrate` and review it before removing eslint
+- **Install:** `make install-oxlint`
+- **Upgrade:** `make upgrade-oxlint`
+
 ### eslint
 - **Purpose:** JavaScript/TypeScript linter
 - **Executable:** `eslint`

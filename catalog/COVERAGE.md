@@ -2,7 +2,7 @@
 
 This file documents which tools have catalog entries and how each one is installed.
 
-## Catalog entries (109)
+## Catalog entries (110)
 
 Counted from `catalog/*.json` on 2026-11-28. Every tool the audit tracks has a catalog entry; its `install_method` selects the installer (`scripts/installers/<method>.sh`). `dedicated_script` runs the script named in the entry's `script` field. `auto` goes through the reconciliation system (`reconcile_tool` in `scripts/lib/reconcile.sh`).
 
@@ -13,7 +13,7 @@ Counted from `catalog/*.json` on 2026-11-28. Every tool the audit tracks has a c
 | `auto` | 13 | actionlint, bat, delta, difftastic, dust, fd, gup, hyperfine, jj, pnpm, ripgrep, scc, tokei |
 | `uv_tool` | 13 | ansible-core, bandit, black, flake8, gam, git-filter-repo, httpie, isort, pre-commit, ruff, semgrep, trustmux, ty |
 | `package_manager` | 10 | bwrap, ctags, entr, git, php, pipx, poetry, prename, rename.ul, sponge |
-| `npm_global` | 7 | bw, codex, eslint, gemini, jules, pi, prettier |
+| `npm_global` | 8 | bw, codex, eslint, gemini, jules, oxlint, pi, prettier |
 | `github_clone` | 2 | rbenv, ruby-build |
 | `hashicorp_zip` | 2 | terraform, vault |
 | `aws_installer` | 1 | aws |
@@ -60,9 +60,10 @@ The completion file is named after `binary_name`, so a script that registers a
 actionlint, agy, ansible-core, aws, bandit, claude, ctags, curlie, difftastic,
 direnv, dust, entr, eslint, flake8, gam, gem, gemini, gh-aw-firewall, git,
 git-branchless, git-filter-repo, go, google-workspace-cli, gosec, httpie,
-hyperfine, isort, jq, ninja, opengrep, php, pi, pre-commit, prename, prettier,
-python, qsv, rename.ul, ruby, ruby-build, sd, semgrep, shellcheck, shfmt,
-sponge, templ, terraform, tfsec, tmux, tokei, tree, vault, wslu, xsv, yarn
+hyperfine, isort, jq, ninja, opengrep, oxlint, php, pi, pre-commit, prename,
+prettier, python, qsv, rename.ul, ruby, ruby-build, sd, semgrep, shellcheck,
+shfmt, sponge, templ, terraform, tfsec, tmux, tokei, tree, vault, wslu, xsv,
+yarn
 
 (`git` and `docker` already ship completions via the distro `bash-completion`
 package; `docker` is still declared so the generated script matches the

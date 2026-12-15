@@ -159,8 +159,8 @@
       },
       {
         "type": "content_contains",
-        "value": "eslint",
-        "description": "Recommends eslint or prettier for Node projects"
+        "value": "oxlint",
+        "description": "Recommends oxlint or prettier for Node projects"
       }
     ]
   },
