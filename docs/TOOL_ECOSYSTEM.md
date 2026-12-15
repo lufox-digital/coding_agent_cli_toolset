@@ -528,6 +528,14 @@ CLI_AUDIT_JSON=1 uv run python audit.py | jq '.[] | select(.category == "securit
 - **Install:** `make install-ty` (`uv tool install ty`)
 - **Upgrade:** `make upgrade-ty` (`uv tool upgrade ty`)
 
+### oxlint
+- **Purpose:** JavaScript/TypeScript linter (Oxc project); default linter for Node projects
+- **Executable:** `oxlint`
+- **Upstream:** npm (oxlint)
+- **Use Case:** JavaScript/TypeScript code quality; use eslint only where a needed plugin does not run under oxlint
+- **Install:** `make install-oxlint` (`npm install -g oxlint`)
+- **Upgrade:** `make upgrade-oxlint` (`npm update -g oxlint`)
+
 ### eslint
 - **Purpose:** JavaScript/TypeScript linter
 - **Executable:** `eslint`

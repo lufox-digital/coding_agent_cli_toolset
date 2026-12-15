@@ -67,7 +67,7 @@ required_tools() {
 recommended_tools() {
     case "$1" in
         python) echo "ruff black ty" ;;
-        node) echo "eslint prettier" ;;
+        node) echo "oxlint prettier" ;;
         go) echo "golangci-lint" ;;
         docker) echo "dive trivy" ;;
         terraform) echo "tfsec trivy" ;;

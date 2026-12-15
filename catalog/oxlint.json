@@ -1,0 +1,17 @@
+{
+  "name": "oxlint",
+  "category": "node",
+  "install_method": "npm_global",
+  "description": "JavaScript and TypeScript linter from the Oxc project",
+  "homepage": "https://oxc.rs/docs/guide/usage/linter",
+  "github_repo": "oxc-project/oxc",
+  "binary_name": "oxlint",
+  "requires": ["node"],
+  "package_name": "oxlint",
+  "source_kind": "npm",
+  "guide": {
+    "display_name": "Oxlint",
+    "install_action": "upgrade",
+    "order": 301
+  }
+}

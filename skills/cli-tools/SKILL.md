@@ -59,7 +59,7 @@ package manager and its packages; prefix `DRY_RUN=1` to preview.
 | grep on JSON | `jq` | `cat` | `bat` |
 | sed on YAML | `yq` | `cloc` | `tokei` / `scc` |
 | awk on CSV | `qsv` | grep for security | `semgrep` |
-| sed on TOML | `dasel` | | |
+| sed on TOML | `dasel` | `eslint` | `oxlint` |
 
 Install commands and per-tool gotchas: `references/preferred-tools.md`.
 

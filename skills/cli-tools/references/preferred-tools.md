@@ -17,6 +17,7 @@ below are the manual fallback.
 - Structured Data Processing
 - Git & Diff Tools
 - Security
+- Linting (JavaScript/TypeScript)
 - Benchmarking
 - Viewing & General
 
@@ -127,6 +128,21 @@ accurate than text-based grep patterns for security review.
 ```bash
 semgrep --config auto --json . | jq '.results[] | {path: .path, line: .start.line}'
 ```
+
+---
+
+## Linting (JavaScript/TypeScript)
+
+### oxlint instead of eslint
+
+**Install:** `npm install -g oxlint`, or `npm install --save-dev oxlint` in
+the project
+
+Runs the ESLint core, typescript-eslint and many plugin rules natively and
+does not depend on the project's TypeScript version (typescript-eslint 8.76.0
+declares the peer `typescript <6.1.0`). Type-aware rules come from the
+`oxlint-tsgolint` package. Keep `eslint` only where a needed plugin does
+not run under oxlint's `jsPlugins`, which oxlint marks as alpha.
 
 ---
 

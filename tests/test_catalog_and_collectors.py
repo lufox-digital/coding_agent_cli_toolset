@@ -434,3 +434,28 @@ class TestTyCatalog:
         assert data["binary_name"] == "ty"
         assert data["source_kind"] == "pypi"
         assert data["bash_completion"]["command"] == "ty generate-shell-completion bash"
+
+
+class TestOxlintCatalog:
+    """Tests for the oxlint (Oxc JavaScript/TypeScript linter) catalog entry."""
+
+    def test_oxlint_catalog_uses_npm_global(self):
+        with open(PROJECT_ROOT / "catalog" / "oxlint.json") as f:
+            data = json.load(f)
+
+        assert data["name"] == "oxlint"
+        assert data["install_method"] == "npm_global"
+        assert data["package_name"] == "oxlint"
+        assert data["binary_name"] == "oxlint"
+        assert data["requires"] == ["node"]
+
+    def test_oxlint_version_comes_from_the_npm_package(self):
+        # oxc-project/oxc releases oxlint, oxfmt and the crates from one
+        # repository, so its latest GitHub release is not always an oxlint one.
+        from cli_audit.catalog import ToolCatalog
+
+        entry = ToolCatalog().get("oxlint")
+        assert entry is not None
+        tool = entry.to_tool()
+        assert tool.source_kind == "npm"
+        assert tool.source_args == ("oxlint",)

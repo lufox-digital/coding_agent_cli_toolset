@@ -14,7 +14,7 @@ checks the first against the script.
 | Type | Detected by | Required | Recommended |
 |------|-------------|----------|-------------|
 | python | `pyproject.toml`, `setup.py`, `requirements.txt`, `Pipfile` | `python`, `uv` | `ruff`, `black`, `ty` |
-| node | `package.json` | `node`, `npm` | `eslint`, `prettier` |
+| node | `package.json` | `node`, `npm` | `oxlint`, `prettier` |
 | rust | `Cargo.toml` | `rust` | |
 | go | `go.mod` | `go` | `golangci-lint` |
 | ruby | `Gemfile`, `.ruby-version` | `ruby` | |
@@ -24,6 +24,11 @@ checks the first against the script.
 | kubernetes | `k8s/`, `*/deployment.yaml` | `kubectl` | |
 | ansible | `ansible.cfg`, `playbooks/` | `ansible-core` | |
 | shell | `Makefile`, `*.sh` | | `shellcheck`, `shfmt` |
+
+For node, `oxlint` is the default linter. Use `eslint` only where a plugin the
+project needs does not run under oxlint (oxlint loads ESLint plugins through
+its `jsPlugins` setting, which oxlint marks as alpha). Type-aware rules need
+the `oxlint-tsgolint` npm package as a dev dependency of the project.
 
 ## Tools that belong to the project, not the machine
 

@@ -7,6 +7,9 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Added
+- `oxlint` catalog entry (`catalog/oxlint.json`): the Oxc JavaScript/TypeScript linter, installed from npm, upstream version from the npm registry. `scripts/detect_project_type.sh` and the cli-tools skill now recommend it instead of `eslint` for Node projects; `eslint` stays cataloged for projects that need a plugin oxlint cannot run.
+
 ## [2.0.0-alpha.8] - 2026-12-12
 
 ### Fixed
