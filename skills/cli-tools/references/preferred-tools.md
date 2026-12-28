@@ -120,7 +120,7 @@ creates the fixup commits: `git add -p && git absorb`.
 
 ### semgrep instead of manual grep for security
 
-**Install:** `pip install semgrep` or `brew install semgrep`
+**Install:** `uv tool install semgrep` or `brew install semgrep`
 
 AST-aware static analysis with pre-built OWASP/CWE rulesets — far more
 accurate than text-based grep patterns for security review.

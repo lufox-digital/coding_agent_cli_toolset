@@ -104,7 +104,7 @@ When system prevents normal installation, use these alternatives:
 
 4. **Use package manager with user scope:**
    ```bash
-   pip install --user <tool>
+   uv tool install <tool>   # Python tools; needs uv
    npm install -g <tool> --prefix ~/.npm-global
    cargo install <tool>  # Installs to ~/.cargo/bin
    ```
