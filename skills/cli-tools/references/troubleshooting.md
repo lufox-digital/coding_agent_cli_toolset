@@ -79,12 +79,15 @@ hash -r
 
 Run only one package manager in a directory at a time. Two installs at once damage the
 lock file, or both hang as if the network was slow. To find out whether the network or
-the directory is the cause, install the same package in a new empty directory.
+the directory is the cause, install the same package version in a new directory that holds
+only a copy of the registry settings (`.npmrc`, `pip.conf`, `uv.toml`), because a project can
+use another registry.
 
 ## Installation Blocked (Permission/System Restrictions)
 
-Try these before you say that a tool or a build cannot be tested on this computer. In a
-container you are root, so nothing there needs `sudo`.
+Try these before you say that a tool or a build cannot be tested on this computer. In most
+images you are root, so nothing there needs `sudo`. When `id -u` prints another number than
+0, start the container with `--user root`.
 
 When system prevents normal installation, use these alternatives:
 
