@@ -30,6 +30,29 @@ class TestExitStatus:
         proc = bash("set -euo pipefail; echo published; echo x | grep y || true; echo after")
         assert (proc.returncode, proc.stdout) == (0, "published\nafter\n")
 
+    @pytest.mark.skipif(shutil.which("comm") is None, reason="needs comm(1)")
+    def test_a_tolerated_grep_hides_a_failed_producer(self, tmp_path):
+        (tmp_path / "new").write_text("env a\n")
+        hidden = bash("set -e; comm -13 old new 2>/dev/null | grep '^env' >added || true; echo after", cwd=tmp_path)
+        assert (hidden.returncode, hidden.stdout) == (0, "after\n")
+        assert (tmp_path / "added").read_text() == ""
+        shown = bash("set -e; comm -13 old new 2>/dev/null >diff; echo after", cwd=tmp_path)
+        assert (shown.returncode, shown.stdout) == (1, "")
+
+    def test_only_a_missing_match_is_tolerated(self, tmp_path):
+        (tmp_path / "diff").write_text("dump a\n")
+        # With and without set -e, because an agent often copies the line into a plain call.
+        for options in ("", "set -euo pipefail; "):
+            line = options + "{{ grep '^env' {} 2>/dev/null || [ $? -eq 1 ]; }} 2>/dev/null >>{} || exit 1; echo after"
+            assert bash(line.format("diff", "added"), cwd=tmp_path).stdout == "after\n"
+            assert bash(line.format("missing", "added"), cwd=tmp_path).stdout == ""
+            assert bash(line.format("diff", "nodir/added"), cwd=tmp_path).stdout == ""
+
+    def test_a_target_that_cannot_be_opened_reads_as_no_match(self, tmp_path):
+        (tmp_path / "diff").write_text("env a\n")
+        proc = bash("set -e; { grep '^env' diff >>nodir/added || [ $? -eq 1 ]; } 2>/dev/null; echo after", cwd=tmp_path)
+        assert proc.stdout == "after\n"
+
     def test_set_e_aborts_on_failed_substitution_before_the_diagnostic(self):
         proc = bash('set -euo pipefail; v=$(false); echo "diagnose"')
         assert (proc.returncode, proc.stdout) == (1, "")
@@ -88,6 +111,18 @@ class TestReadingRecords:
     def test_unit_separator_keeps_it(self):
         proc = bash("printf 'a\\037\\037b\\n' | { IFS=$'\\037' read -r x y z; echo \"$x|$y|$z\"; }")
         assert proc.stdout == "a||b\n"
+
+    def test_a_line_break_in_a_file_name_adds_a_record(self, tmp_path):
+        (tmp_path / "a\nforged\x1b[2K").touch()
+        listing = bash("find . -type f -print", cwd=tmp_path)
+        assert listing.stdout.count("\n") == 2
+        assert "\x1b" in listing.stdout
+        safe = bash(r"find . -type f -print0 | LC_ALL=C tr '\0\001-\037\177-\377' '\n[?*]'", cwd=tmp_path)
+        assert safe.stdout == "./a?forged?[2K\n"
+        opened = bash(
+            "find . -type f -print0 | while IFS= read -r -d '' f; do test -f \"$f\" && echo found; done", cwd=tmp_path
+        )
+        assert opened.stdout == "found\n"
 
     def test_while_read_skips_an_unterminated_last_line(self):
         assert bash("printf 'a\\nb' | while read -r l; do echo $l; done").stdout == "a\n"

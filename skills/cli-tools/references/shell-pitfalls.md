@@ -63,6 +63,23 @@ producing command's own status, or on the success token alone
 - `cmd | tail` prints nothing until `cmd` ends, so a long run looks hung. Write the
   output to a file and read the file.
 
+**`a | grep x || true` also forgives a failure of `a`.** The `|| true` is meant for a
+`grep` without a match, but it covers the whole pipeline. If `old` is missing,
+`comm -13 old new` fails, while `comm -13 old new | grep '^env' >>added || true`
+exits 0 and adds nothing, which reads as "nothing new". Where the result decides
+something, write the output of the first command to a file, and accept only the
+status 1 of `grep`:
+
+```bash
+comm -13 old new >diff || exit 1
+{ grep '^env' diff || [ $? -eq 1 ]; } >>added || exit 1   # 1 is "no match"
+```
+
+The redirection stands outside the braces, because a file `added` that cannot be
+opened gives the status 1 too. After a step that cannot be undone, do not use these
+two lines, because they end the call. Use the `|| true` from the list, and read an
+empty result as "unknown".
+
 **A test run needs the exit status and the number of results.** `grep -c '^FAIL'` on
 a log that ends in the middle prints `0`. Compare the number of result lines with the
 number of cases in the test file: a gap means that the run stopped early. A frequent
@@ -123,6 +140,21 @@ whitespace collapse however narrowly IFS is set: `a<TAB><TAB>b` reads as
 `x=a y=b z=` — a column shift. Separate fields with a non-whitespace character
 such as the ASCII unit separator `\037` (emit with jq `join("\u001f")`, read
 with `IFS=$'\037'`): `x=a y= z=b`.
+
+**A file name from a directory that other accounts can write is foreign input.** A
+name can hold a line break or an escape sequence. `find -print` then writes a second
+line, which the next command reads as a record of its own, and a terminal runs the
+sequence when somebody prints the list. In a check that runs as root, an ordinary
+account could add a line that way and stop each later run. Separate the names with
+NUL, and replace every byte that is no printable ASCII character:
+
+```bash
+find "$dir" -type f -print0 | LC_ALL=C tr '\0\001-\037\177-\377' '\n[?*]' >list
+```
+
+Such a list is only for people, because two different names can give the same line.
+To compare or open the files, use the NUL-separated output itself: GNU `sort -z` and
+`comm -z`, or `while IFS= read -r -d '' f`.
 
 **`while read` skips a last line without a newline.** `printf 'a\nb' | while
 read -r l` sees only `a`. Use `while read -r l || [ -n "$l" ]`.
