@@ -51,6 +51,24 @@ exits 1 when it counts 0 — while `n` still holds a plausible `0`. Gate on the
 producing command's own status, or on the success token alone
 (`grep -q '^SUCCESS'`).
 
+**Start a call with several steps with `set -o pipefail`.** Otherwise the status of
+`producer | filter` is the one of `filter`. Three cases need more:
+
+- A `git` command that changes the state (`push`, `commit`, `rebase`, `worktree add`)
+  gets a call of its own, without a pipe.
+- After a step that cannot be undone, an extraction must not end the call. A `grep`
+  without a match exits 1 and, with `set -e`, stops the script although the publish
+  already happened. Write `grep … || true`, or use a second call, and try the
+  case without a match once.
+- `cmd | tail` prints nothing until `cmd` ends, so a long run looks hung. Write the
+  output to a file and read the file.
+
+**A test run needs the exit status and the number of results.** `grep -c '^FAIL'` on
+a log that ends in the middle prints `0`. Compare the number of result lines with the
+number of cases in the test file: a gap means that the run stopped early. A frequent
+cause is a payload such as `$(( … ))` inside double quotes under `set -u`, which the
+test script itself expands. Put it into single quotes.
+
 **`set -e` is off inside anything whose status is tested.** A function called
 as `f || …`, `f && …` or `if f` runs its whole body without `set -e`:
 `bash -c 'set -e; f() { false; echo after-false; }; f || echo handled'`
@@ -184,6 +202,22 @@ BSD), which shows the wrapper shells too, confirm each pid with
 it empty (0 bytes). Write to a temporary file, check the status and the
 content, then move it into place.
 
+**A message of success is no proof of a change.** In a script,
+`text.replace(old, new)` returns the text unchanged when `old` does not occur, and the
+`print("patched")` after it runs anyway. Check that `old` occurs as often as you
+expect, take it out of the file instead of typing it, and read the diff. The same holds for each file
+that a tool says it wrote: check that it exists, is not empty and holds the change.
+
+**A loop reads the files of an earlier run, or its own report.** `round_*.out` also
+matches the results of yesterday, and a report that is written into the searched
+directory matches in the next pass. Give each run a new empty directory
+(`run=$(mktemp -d)`) and write the report somewhere else. Check that a loop variable is
+not empty before it becomes part of a file name.
+
+**A relative path breaks after `cd`.** A loop that changes the directory for each item
+writes `../log` to another place each time. Take the absolute path first:
+`log="$PWD/log"`.
+
 **A format check passes an empty artefact.** `gzip -t` accepts the 20-byte
 stream that `: | gzip` writes, so `mysqldump … 2>/dev/null | gzip > db.sql.gz`
 with a client that was refused access produces a file that tests as valid —
@@ -248,6 +282,13 @@ bite:
   exits 2 with `empty (sub)expression`, `-P` included. Fill the branch: `a(x)?b`.
 
 ## Tool-specific traps
+
+**`--help` can start an unknown script.** Many small scripts take an unknown argument
+for no argument and then run their normal mode, which often writes. Read a script that
+you do not know before you call it.
+
+**Output that seems to be missing.** Write it to a file once and read that file. Do not
+send a series of `echo` probes or a base64 round trip.
 
 **`npx` runs a package's binary only when both share a name.**
 `npx --yes typescript@5 tsc` fails with

@@ -83,13 +83,15 @@ which creates one on first use.
 | Debian `bat` = `batcat`, `fd` = `fdfind` | symlink into `~/.local/bin/` |
 | Global npm install lands off PATH | a `node` shim ahead of nvm — see troubleshooting |
 
-PATH, permissions, portability (`timeout` on macOS) and probe pitfalls:
+PATH, permissions, an install that hangs, a tool that seems impossible to test here,
+portability (`timeout` on macOS) and probe pitfalls:
 `references/troubleshooting.md`.
 
 ## Shell pitfalls
 
-Before trusting a status, a count or an empty result from a shell command,
-check `references/shell-pitfalls.md`: `set -e` with `$(…)`, SIGPIPE under
+Check `references/shell-pitfalls.md` before you write a call with several steps,
+before you run a script that you do not know, and before you trust a status, a count or
+an empty result from a shell command. It covers `set -e` with `$(…)`, SIGPIPE under
 `pipefail`, `read`/`IFS` field collapse, heredoc and quoting traps, `sed -i`
 no-ops — and that `grep` in the agent's shell is ugrep, which skips
 `.gitignore`d files and gets `grep -q -v` wrong.

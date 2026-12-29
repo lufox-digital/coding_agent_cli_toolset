@@ -22,6 +22,14 @@ def bash(script: str, **kwargs) -> subprocess.CompletedProcess:
 
 
 class TestExitStatus:
+    def test_an_extraction_without_a_match_ends_the_script_after_the_publish(self):
+        proc = bash("set -euo pipefail; echo published; echo x | grep y; echo after")
+        assert (proc.returncode, proc.stdout) == (1, "published\n")
+
+    def test_an_extraction_that_may_find_nothing_lets_the_script_go_on(self):
+        proc = bash("set -euo pipefail; echo published; echo x | grep y || true; echo after")
+        assert (proc.returncode, proc.stdout) == (0, "published\nafter\n")
+
     def test_set_e_aborts_on_failed_substitution_before_the_diagnostic(self):
         proc = bash('set -euo pipefail; v=$(false); echo "diagnose"')
         assert (proc.returncode, proc.stdout) == (1, "")

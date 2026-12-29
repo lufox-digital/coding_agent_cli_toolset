@@ -75,7 +75,16 @@ nvm alias default node          # point default at the newest installed Node
 hash -r
 ```
 
+## An Install Hangs or the Lock File Is Damaged
+
+Run only one package manager in a directory at a time. Two installs at once damage the
+lock file, or both hang as if the network was slow. To find out whether the network or
+the directory is the cause, install the same package in a new empty directory.
+
 ## Installation Blocked (Permission/System Restrictions)
+
+Try these before you say that a tool or a build cannot be tested on this computer. In a
+container you are root, so nothing there needs `sudo`.
 
 When system prevents normal installation, use these alternatives:
 
