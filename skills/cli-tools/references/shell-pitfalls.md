@@ -123,8 +123,8 @@ variable (`x=$(cat f); printf '%s' "$x" > f`) drops the final newline — a
 1-byte difference that fails a byte-exact comparison. Write the producing
 command straight to the file. The JavaScript REPL of Claude Code does the same:
 `.text()` and `.stdout` of a `$` result have no trailing newline. So restore a file
-with `git restore --source=REF -- PATH`, which keeps its bytes and its mode, never with
-`write()` of a result.
+with `git restore --source=REF -- PATH`, which keeps its bytes and its executable
+bit, never with `write()` of a result.
 
 **`2>&1` inside a capture mixes warnings into the value.**
 `ts=$(git show -s --format=%cI HEAD 2>&1)` holds the warning text whenever git

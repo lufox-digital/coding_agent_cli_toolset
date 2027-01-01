@@ -243,7 +243,8 @@ class TestProcessGroups:
 
 
 class TestEnvironmentFile:
-    def test_a_shell_runs_the_second_word_of_an_unquoted_value(self, tmp_path):
+    def test_a_shell_runs_the_second_word_of_an_unquoted_value(self, tmp_path, monkeypatch):
+        monkeypatch.delenv("OPTIONS", raising=False)
         (tmp_path / "service.env").write_text("OPTIONS=--level zz-no-command\nNEXT=2\n")
         proc = bash('. ./service.env; echo "[${OPTIONS-unset}] [$NEXT]"', cwd=tmp_path)
         assert (proc.returncode, proc.stdout) == (0, "[unset] [2]\n")
