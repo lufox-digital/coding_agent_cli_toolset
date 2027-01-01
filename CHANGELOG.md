@@ -13,6 +13,7 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 - `oxlint` catalog entry (`catalog/oxlint.json`): the Oxc JavaScript/TypeScript linter, installed from npm, upstream version from the npm registry. `scripts/detect_project_type.sh` and the cli-tools skill now recommend it instead of `eslint` for Node projects; `eslint` stays cataloged for projects that need a plugin oxlint cannot run.
 - cli-tools skill: `shell-pitfalls.md` has rules for calls with several steps, for file names that other accounts can choose, and for messages of success that prove nothing. Three traps end without an error: the result of a command in the JavaScript REPL of Claude Code, a file for `EnvironmentFile=` of systemd, and `journalctl --since` over ssh.
 - cli-tools skill: `troubleshooting.md` says what to do when an install hangs or the lock file is damaged, and how to test a tool in a container.
+- The wheel and the sdist of a release have build provenance. Check a file with `gh attestation verify <file> --repo lufox-digital/coding_agent_cli_toolset --signer-workflow lufox-digital/.github/.github/workflows/attest-release-files.yml`.
 
 ### Changed
 - The cli-tools skill also loads when a shell script or a Makefile recipe is written, reviewed or debugged, and it installs Python tools with `uv tool install`.
