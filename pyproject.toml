@@ -146,3 +146,11 @@ allowed-unresolved-imports = ["wcwidth"]
 #     committed catalog; user input never reaches urlopen().
 skips = ["B101", "B310", "B404", "B603", "B607"]
 exclude_dirs = ["tests", ".venv", "build", "dist"]
+
+[tool.uv]
+# Resolve only versions published at least three days ago. This holds for each new
+# resolve, such as Renovate's weekly refresh of uv.lock.
+# For a security fix younger than three days, add
+# exclude-newer-package = { NAME = false } and run uv lock --upgrade-package NAME.
+# Remove that line when the version is three days old.
+exclude-newer = "3 days"
