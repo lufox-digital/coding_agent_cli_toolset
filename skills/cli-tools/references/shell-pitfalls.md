@@ -121,7 +121,10 @@ grep -q pattern <<<"$out"     # 0 in 5 of 5 runs on the same input
 **`$(…)` strips every trailing newline.** Round-tripping a file through a
 variable (`x=$(cat f); printf '%s' "$x" > f`) drops the final newline — a
 1-byte difference that fails a byte-exact comparison. Write the producing
-command straight to the file.
+command straight to the file. The JavaScript REPL of Claude Code does the same:
+`.text()` and `.stdout` of a `$` result have no trailing newline. So restore a file
+with `git restore --source=REF -- PATH`, which keeps its bytes and its mode, never with
+`write()` of a result.
 
 **`2>&1` inside a capture mixes warnings into the value.**
 `ts=$(git show -s --format=%cI HEAD 2>&1)` holds the warning text whenever git
@@ -389,6 +392,19 @@ with `GIT_AUTHOR_NAME`/`GIT_AUTHOR_EMAIL` placeholders makes the next commit
 in that shell use them, whatever `git config` says. Commit through
 `env -u GIT_AUTHOR_NAME -u GIT_AUTHOR_EMAIL -u GIT_COMMITTER_NAME -u GIT_COMMITTER_EMAIL git commit …`,
 and check `git log -1 --format='%an <%ae>'` afterwards.
+
+**A file for `EnvironmentFile=` of systemd is no shell script.** systemd takes the
+rest of the line as the value, so `OPTIONS=--level 1` needs no quotes there. A shell
+that reads the file with `. ./service.env` runs `1` as a command, leaves `OPTIONS`
+unset, and goes on. Read the one value that you need:
+`sed -n 's/^OPTIONS=//p' service.env`. This is the raw text: systemd also removes outer
+quotes, trailing spaces and backslashes, and takes the last line of a repeated name.
+
+**`journalctl --since "18:05"` over ssh means the clock of the server.** Many servers
+run in UTC. A time that lies in the future there prints `-- No entries --` and exits
+0, which looks like a quiet service. Give a distance (`--since=-15min`), or name the zone. Quote the whole
+remote command, because ssh joins its arguments and the remote shell splits them again:
+`ssh HOST 'journalctl --since "2027-01-01 18:05 UTC"'`.
 
 **`git archive` is the release tree, not the working tree.** Paths marked
 `export-ignore` in `.gitattributes` — often `tests/` — are left out silently.

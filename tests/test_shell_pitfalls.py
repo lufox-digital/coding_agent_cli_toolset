@@ -242,6 +242,15 @@ class TestProcessGroups:
         assert proc.stdout.strip().endswith("survived")
 
 
+class TestEnvironmentFile:
+    def test_a_shell_runs_the_second_word_of_an_unquoted_value(self, tmp_path):
+        (tmp_path / "service.env").write_text("OPTIONS=--level zz-no-command\nNEXT=2\n")
+        proc = bash('. ./service.env; echo "[${OPTIONS-unset}] [$NEXT]"', cwd=tmp_path)
+        assert (proc.returncode, proc.stdout) == (0, "[unset] [2]\n")
+        assert "zz-no-command: command not found" in proc.stderr
+        assert bash("sed -n 's/^OPTIONS=//p' service.env", cwd=tmp_path).stdout == "--level zz-no-command\n"
+
+
 @pytest.mark.skipif(shutil.which("pkill") is None, reason="needs pkill(1)")
 class TestPkill:
     def test_pkill_f_kills_the_shell_that_runs_it(self):
